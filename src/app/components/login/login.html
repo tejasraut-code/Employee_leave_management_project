@@ -1,0 +1,35 @@
+
+<div class="parent">
+      <div class="container">
+        <p>Email: jj@gmail.com/ qq@gmail.com   / password:112233</p>
+        
+        <div class="login-box">
+            <h1 style="text-align: center;"><i class="bi bi-door-open"></i> Admin Login</h1>
+            <p style="text-align: center;">Employee Leave Managemnet System</p>
+            <hr>
+            <div class="entery">
+                <label><i class="bi bi-envelope-paper-fill"></i>  Email Address :</label>
+                <br>
+                <input type="text" name="emailid" id="emalId" placeholder="Enter Email eg: jj@gmail.com" [(ngModel)]="loginObj.emailId">
+                <br><br>
+                <label for=""><i class="bi bi-lock-fill"></i> Password :</label>
+                <br>
+                <input type="text" name="pass" id="password" placeholder="Enter password" [(ngModel)]="loginObj.password">
+                <br><br>
+                <input type="checkbox" id="checkbox"> Remenber me
+                <!-- <label>  Remenber me  </label> -->
+                
+                <br><br>
+                <button type="button" class="btn btn-success" (click)="onLogin()"><i class="bi bi-box-arrow-in-right"></i><b>  Login</b></button>
+                <br><br>
+            </div>
+
+
+            <div class="newpage">
+                <a href="#"><span>Forgot password ?</span></a>
+                <a href="#"><u><i class="bi bi-person-plus-fill"></i>  Sign-in </u></a>
+            </div>
+
+        </div>
+    </div>
+</div>

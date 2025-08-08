@@ -1,0 +1,86 @@
+.main-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.sidebar {
+  width: 22vw;
+  background: linear-gradient(to bottom,#efa47e,#c873cd);
+  color: white;
+  height: 100vh;
+  overflow: auto;
+}
+
+.main-content {
+  width: 78vw;
+  padding: 2vh 2vw;
+  overflow-y: auto;
+background-color: #dac8dbe7;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+   
+}
+
+
+.sidebar{
+background: linear-gradient(to bottom,#efa47e,#c873cd);
+    width: 22vw;
+    height: 100vh;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+}
+
+.head>h3{
+    padding-top: 5vh;
+    text-align: center;
+}
+
+
+
+.head{
+    /* background: rgb(26, 15, 1); */
+    width: 100%;
+    height: 10vh;
+}
+
+.list{
+    /* background-color: #ec98f0; */
+    height: 70vh;
+    
+}
+
+.navlist{
+    /* background: rgb(255, 105, 105); */
+    width: 95%;
+    height: 10vh;
+    /* border: 1px solid black; */
+}
+
+.navlist,a{
+    padding: 3vh;
+    text-decoration: none;
+    color: white;
+}
+
+.navlist:hover{
+    background: #e56beb;
+    transform: scale(1.1);
+    overflow: hidden;
+    border-left: 1.4vw solid #ffedcf;
+}
+
+.logout{
+    width: 100%;
+    height: 10vh;
+    padding: 2vw;
+}
+
+.logout>button{
+    border-radius: 10px;
+    width: 100px;
+    height: 6vh;
+    background-color: transparent;
+    text-decoration: none;
+    color: white;
+    border: 1px solid white;
+}

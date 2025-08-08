@@ -1,0 +1,153 @@
+<div class="parent">
+    <!-- navbar side -->
+
+    <div class="sidebar">
+        <div class="head">
+            <h3><i class="bi bi-journal-bookmark-fill"></i> <b>ELRM Admin</b></h3>
+        </div>
+        <hr>
+        <div class="list">
+            <div class="navlist"><a href="#">Dashboard</a></div>
+            <div class="navlist"><a href="#">Employee</a></div>
+            <div class="navlist"><a href="#">Leave Management</a></div>
+            <div class="navlist">
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle"
+                        style="background-color: transparent; text-decoration: none; border: none; padding-left: 3vh;"
+                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Report
+                    </button>
+                    <ul class="dropdown-menu" style="background-color: blanchedalmond; color: black;">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="navlist">
+                <!-- app.component.html -->
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle"
+                        style="background-color: transparent; text-decoration: none; border: none;padding-left: 3vh;"
+                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Setting
+                    </button>
+                    <ul class="dropdown-menu" style="background-color: blanchedalmond;  color: black;">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <div class="logout">
+            <button type="button">Logout</button>
+        </div>
+    </div>
+
+    <!-- work page -->
+
+    <!-- workpagenavtop -->
+
+    <div class="workpage">
+
+        <div class="nav">
+            <div class="block">
+                <button><span> </span></button>
+            </div>
+            <div class="userprofile">
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle"
+                        style="background-color: transparent; text-decoration: none; border: 1px solid black;color: black;"
+                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Admin User
+                    </button>
+                    <ul class="dropdown-menu" style="background-color: blanchedalmond; color: black;">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- dashboard -->
+
+        <div id="PageName">
+            <h2>Dashboard</h2>
+        </div>
+        <div class="dashboard">
+            <div class="dashlist" style="border-left: 5px solid blue;">
+                <button class="btn btn-primary" type="button" style="color: blue;"><b>Total Employee</b></button>
+                <h3> 156</h3>
+            </div>
+            <div class="dashlist" style="border-left: 5px solid rgb(12, 171, 12);">
+                <button class="btn btn-primary" type="button" style="color: rgb(12, 171, 12);" ><b>Active Leaves</b></button>
+                <h3> 23</h3>
+            </div>
+            <div class="dashlist" style="border-left: 5px solid rgb(8, 202, 202);">
+                <button class="btn btn-primary" type="button" style="color:rgb(8, 202, 202);" ><b>Pending Approvals</b></button>
+                <h3> 8</h3>
+            </div>
+            <div class="dashlist" style="border-left: 5px solid orange;">
+                <button class="btn btn-waring" type="button" style="color:orange" ><b>this month</b></button>
+                <h3> 45</h3>
+            </div>
+        </div>
+
+        <!-- table -->
+         <div class="namediv">
+            <div class="nametable">
+                <p><b>Recent Leave Applications</b></p>
+            </div>
+            <div class="actionbtn">
+                <p><b>Quick Actions</b></p>
+            </div>
+         </div>
+         <div class="bottomdiv">
+            <div class="tablediv">
+                
+                <table class="table">
+                    <thead class="table-ligth">
+                        <tr>
+                            <th>Employee</th>
+                            <th>Leave type</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <td>John Doe</td>
+                        <td>Sick Leave</td>
+                        <td>2 days</td>
+                        <td>
+                            <button class="badge bg-warning" style="color: white; border: 1px solid white;" type="button">Pending</button>
+                        </td>
+                        <td id="button">
+                            <button class="badge bg-success"  style="color: white; border: 1px solid white;" type="button">Approve</button>
+                            <button class="badge bg-danger " style="color: white; border: 1px solid white;" type="button">Reject</button>
+                        </td>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div class="actiondiv">
+                <div class="btnquickaction">
+                    <button class="btn btn-primary" type="button">Add New Employee</button>
+
+                    <button class="btn btn-success" type="button">New Leave Request</button>
+                    
+                    <button class="btn btn-primary" type="button">Export Reports</button>
+                    
+                    <button class="btn btn-warning" type="button">System Setting</button>
+                </div>
+            </div>
+         </div>
+    </div>
+</div>

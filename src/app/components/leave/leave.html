@@ -1,0 +1,212 @@
+<!-- head -->
+<!-- reactive Form -->
+<div class="pagename">
+    <div class="heading">
+        <h2>Leave Management</h2>
+    </div>
+    <div class="addempbtn">
+        <button class="btn btn-primary" (click)="openModel()">Add Leave Request</button>
+    </div>
+</div>
+
+<!-- Filter tabs -->
+<div class="navbar">
+    <button class="btn btn-lg " [ngClass]="currentTabName == 'myLeave'?'active':''" (click)="changeTab('myLeave')">My
+        Leaves</button>
+    <button class="btn btn-lg" [ngClass]="currentTabName == 'LeaveRequest'?'active':''"
+        (click)="changeTab('LeaveRequest')">Leaves Request</button>
+    <!-- <button class="btn btn-lg" (click)="changeTab('myLeave')" >All Leave Request</button> -->
+</div>
+
+<!-- tab content -->
+@if(currentTabName =='myLeave'){
+
+<div class="tablename">
+    <p><b>My Leave Request</b></p>
+</div>
+<div class="tablelist">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>Leave Id</th>
+                <!-- <th>Employee</th> -->
+                <th>Leave Type</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Days</th>
+                <th>Status</th>
+                <!-- <th>Actions </th>\ -->
+            </tr>
+        </thead>
+        <tbody>
+            <!-- <tr>
+                <td>1</td>
+                <td>john Doe</td>
+                <td>Medical Leave</td>
+                <td>23-JUN-2025</td>
+                <td>31-JUN-2025</td>
+                <td>9 Days</td>
+
+                <td>
+                    <button class="btn btn-primary"></button>
+                    <button class="btn btn-warning"></button>
+                    <button class="btn btn-danger"></button>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-primary">Edit</button>
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </td>
+            </tr> -->
+            @for (item of leaveList; track $index) {
+            <tr>
+                <td>{{$index+1}}</td>
+                <!-- <td>{{item.employeeName}}</td> -->
+                <td>{{item.leaveType}}</td>
+                <td>{{item.fromDate | date:'dd-MMM-yyyy'}}</td>
+                <td>{{item.toDate | date:'dd-MMM-yyyy'}}</td>
+                <td>{{item.noOfDays}}</td>
+                <td>
+                    @if (item.isApproved == null) {
+                    <button class="btn btn-warning">Pending</button>
+                    }@else if(item.isApproved == true) {
+                    <button class="btn btn-success">Approved</button>
+                    }@else if(item.isApproved == false) {
+                    <button class="btn btn-danger">Rejected</button>
+                    }
+
+                </td>
+                <!-- <td>
+                    <button class="btn btn-sm btn-primary">Edit</button>
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </td> -->
+            </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+}
+@else {
+
+<div class="tablename">
+    <p><b>Pending Approval Of Other Employees</b></p>
+</div>
+<div class="tablelist">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>Leave Id</th>
+                <th>Employee</th>
+                <th>Leave Type</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Days</th>
+                <th>Status</th>
+                <th>Actions </th>
+            </tr>
+        </thead>
+        <tbody>
+           
+            @for (item of ApprovelLeaveList; track $index) {
+            <tr>
+                <td>{{$index+1}}</td>
+                <td>{{item.employeeName}}</td>
+                <td>{{item.leaveType}}</td>
+                <td>{{item.fromDate | date:'dd-MMM-yyyy'}}</td>
+                <td>{{item.toDate | date:'dd-MMM-yyyy'}}</td>
+                <td>{{item.noOfDays}}</td>
+                <td>
+                    @if (item.isApproved == null) {
+                    <button class="btn btn-warning">Pending</button>
+                    }@else if(item.isApproved == true) {
+                    <button class="btn btn-success">Approved</button>
+                    }@else if(item.isApproved == false) {
+                    <button class="btn btn-danger">Rejected</button>
+                    }
+
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-danger" (click)="Rejectleave(item.leaveId)">Reject</button>
+                    <button class="btn btn-sm btn-success" (click)="Approveleave(item.leaveId)">Approve</button>
+                </td>
+            </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+}
+<!-- table -->
+
+
+
+
+
+
+
+
+<!-- Add Leave -->
+
+<div class="modal" #newModal tabindex="-1">
+
+    <div class="addLevpopup">
+
+        <div class="nav">
+            <h4>Add Leave</h4>
+            <button type="button" (click)="closeModel()"><b><i class="bi bi-x-lg"></i></b></button>
+        </div>
+
+
+        <form [formGroup]="leaveForm">
+            <div class="entrytable" id="box1">
+                <div class="leavetype">
+                    <label for="leavetype" class="form-label">leave Type</label>
+                    <br>
+                    <select formControlName="leaveType" class="form-select" id="leavedropdown">
+                        <option value="">Select Leave Type</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Annual Leave">Annual Leave</option>
+                        <option value="Personal Leave">Personal Leave</option>
+                        <option value="Maternity Leave">Maternity Leave</option>
+                        <option value="Emergency Leave">Emergency Leave</option>
+
+                    </select>
+                </div>
+
+                <div class="date ">
+                    <label for="noOfDays" class="form-label">Number of Date</label>
+                    <br>
+                    <input formControlName="noOfDays" type="number" class="form-control" id="noOfDays">
+                </div>
+            </div>
+            <div class="entrytable" id="box2">
+                <div class="date">
+                    <label for="fromDate" class="from-label">Form Date</label>
+                    <br>
+                    <input formControlName="fromDate" type="date" class="form-control" id="fromDate">
+                </div>
+                <div class="date">
+                    <label for="toDate" class="form-label">To Date</label>
+                    <br>
+                    <input formControlName="toDate" type="date" class="form-control" id="toDate">
+                </div>
+
+            </div>
+            <div class="entrytable">
+                <div class="details">
+                    <label for="details" class="form-label">Details/Reason</label>
+                    <br>
+                    <textarea id="details" formControlName="details" class="form-text"></textarea>
+                </div>
+
+            </div>
+
+            <div class="button">
+                <button type="button" class="btn btn-secondary"
+                    style="background-color: gray; color: white;" (click)="closeModel()">Cancle</button>
+                <button type="button" (click)="onSave()" class="btn btn-primary">Submit Request</button>
+            </div>
+        </form>
+
+    </div>
+</div>

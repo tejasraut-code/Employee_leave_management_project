@@ -1,0 +1,135 @@
+<div class="pagename">
+    <div class="heading">
+        <h2>Employee Management</h2>
+    </div>
+    <div class="addempbtn">
+        <button class="btn btn-primary" (click)="openModel()">Add Employee</button>
+    </div>
+</div>
+<div class="tablename">
+    <p><b>Employee List</b></p>
+</div>
+<div class="tablelist">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>email</th>
+                <th>contact</th>
+                <th>department</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>john Doe</td>
+                <td>john.deoecompany.com</td>
+                <td>+1-555-0123</td>
+                <td>IT</td>
+
+                <td>
+                    <button class="btn btn-primary"></button>
+                    <button class="btn btn-warning"></button>
+                    <button class="btn btn-danger"></button>
+                </td>
+            </tr>
+            @for (item of employeeList; track $index) {
+
+            <tr>
+                <td>{{$index+1}}</td>
+                <td>{{item.employeeName}}</td>
+                <td>{{item.emailId}}</td>
+                <td>{{item.contactNo}}</td>
+                <td>{{item.deptName}}</td>
+                <td>
+                    <button class="btn btn-sm btn-primary">Edit</button>
+                    <button class="btn btn-sm btn-danger"  (click)="deleteemp(item.employeeId)" >Delete</button>
+                </td>
+            </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Employee  -->
+ <!-- templeted form  -->
+
+<div class="modal" #newModal tabindex="-1">
+    <div class="addEmppopup">
+
+        <div class="nav">
+            <h4>Add New Employee</h4>
+            <button type="button" (click)="closeModel()"><b><i class="bi bi-x-lg"></i></b></button>
+        </div>
+       <form action="">
+         <div class="entrytable" id="box1">
+            <div class="name">
+                <label for="">Employee Name</label>
+                <br>
+                <input type="text" name="employeeName" [(ngModel)]="employobj.employeeName" class="input">
+            </div>
+            <div class="Contact">
+                <label for="">Contact Number</label>
+                <br>
+                <input type="text" [(ngModel)]="employobj.contactNo" name="contactNo" class="input">
+            </div>
+        </div>
+        <div class="entrytable" id="box2">
+            <div class="email">
+                <label for="">Email Id</label>
+                <br>
+                <input type="text" [(ngModel)]="employobj.emailId" name="emailId" class="input">
+            </div>
+            <div class="department">
+                <label for="">Department</label>
+                <br>
+                <select name="department" [(ngModel)]="employobj.deptname" name="deptname" class="input">
+                    <option value="">Select Department</option>
+                    <option value="hr">Hr</option>
+                    <option value="mangement">Management</option>
+                    <option value="Developer">Developer</option>
+                    <option value="traine">Trainee</option>
+                    @for (item of deptlist$ |async; track $index) {
+                    <option [value]="item.deptId">{{item.deptName}}</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="entrytable">
+            <div class="box2">
+                <label for="">Password</label>
+                <br>
+                <input type="text" [(ngModel)]="employobj.password" name="password" class="input">
+            </div>
+            <div class="Gender">
+                <label for="">Gender</label>
+                <br>
+                <select name="gender" [(ngModel)]="employobj.gender" class="input">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+        </div>
+        <div class="rolebox">
+            <label for="">Role</label>
+            <br>
+            <select name="role" class="input" [(ngModel)]="employobj.role">
+                <option value="">Select Role</option>
+                @for (item of rolelist$ |async; track $index) {
+                <option>{{item}}</option>
+                }
+            </select>
+        </div>
+
+        <div class="button">
+            <button type="button" class="btn btn-default" (click)="closeModel()" style="background-color: gray; color: white;">Cancle</button>
+            <button type="button" class="btn btn-primary" (click)="onSaveEmp()">Add Employee</button>
+        </div>
+       </form>
+
+    </div>
+</div>

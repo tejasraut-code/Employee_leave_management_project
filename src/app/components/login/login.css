@@ -1,0 +1,73 @@
+.container{
+    background-color: rgba(107, 75, 120, 0.521);
+    width: 100%;
+    max-width: 600px;
+    min-height: 100vh;
+    padding: 30px;
+    border-radius: 50px;
+    position: relative;
+    animation: slideInFrombottom 1.5s ease-in forwards;
+    
+}
+
+.login-box{
+    background-color: rgba(245, 245, 248, 0.233);
+    padding: 40px;
+    height: 100%;
+    width: 100%;
+    border-radius: 45px;   
+    font-size: 16px;
+
+}
+
+.newpage{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+.newpage>a{
+    /* background-color: rgba(250, 235, 215, 0.027); */
+    word-spacing: 2px;
+    color: blue;
+    
+}
+
+.entery>input{
+    width: 100%; 
+    height: 40px;  
+    border-radius: 10px;
+    /* outline: 0px; */
+}
+#checkbox{
+    height: 17px;
+    width: 17px;
+}
+
+.entery>button{
+     width: 100%; 
+    height: 50px; 
+    border-radius: 10px; 
+}
+
+.parent{
+    height: 100vh;
+    width: 100vw;
+    background-image: url("https://wallpaperbat.com/img/412817-calm-wallpaper-top-free-calm-background.jpg") ;
+    background-size:cover;
+    background-repeat: no-repeat;
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+@keyframes slideInFrombottom {
+    0%{
+        transform: translateY(-150%);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
